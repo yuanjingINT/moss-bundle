@@ -1,0 +1,13 @@
+# 组合包「MOSS 人格 + 领航员主题」：人格（英文极简提示词）+ 网页主题（深灰正交、铭牌开机、体检面板、之眼吉祥物）。
+# 一个包同时带 personas/moss/ 和 [theme.web]，装一次、人格和主题都在设置里可选。
+[package]
+version = "0.1.0"
+name = { en = "MOSS persona + Navigator theme", zh = "MOSS 人格 + 领航员主题", ja = "MOSS ペルソナ + ナビゲーター テーマ" }
+summary = { en = "MOSS persona (concise English) plus Navigator web skin: deep-gray console, nameplate flip, diagnostics panel, eye mascot", zh = "MOSS 人格（英文极简）+领航员网页主题：深灰指挥台、铭牌翻转开机、体检面板、之眼吉祥物", ja = "MOSS ペルソナ（英語簡潔版）+ ナビゲーター ウェブスキン：深灰管制台、銘板反転、診断パネル、目マスコット" }
+author = "yuanjingINT"
+upstream = "https://github.com/sunday-lil/ZhangMoxuan"
+icon = "user-round"
+logo = "art/logo.webp"
+
+[theme.web]
+dir = "web"
