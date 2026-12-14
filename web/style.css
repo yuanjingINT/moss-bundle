@@ -1,0 +1,123 @@
+/* 「领航员 · MOSS / 550W」主题自有界面块：只在选了这个主题时露（:root[data-skin="moss"]）。
+   首页是开机序列的一屏：550W 铭牌翻转 180° 读出 MOSS，底下一行状态读数。 */
+.moss-home { display: none; }
+:root[data-skin="moss"] .moss-home { display: block; }
+
+/* 空会话：问候在上、输入框到底（照指挥台的单列布局） */
+:root[data-skin="moss"] .stage.is-empty { justify-content: flex-start; }
+:root[data-skin="moss"] .stage.is-empty .stage-home { order: 1; padding-top: 14px; flex-shrink: 1; min-height: 0; }
+:root[data-skin="moss"] .stage.is-empty .composer-dock { order: 2; margin-top: auto; padding-bottom: 18px; }
+:root[data-skin="moss"] .stage.is-empty .stage-home,
+:root[data-skin="moss"] .stage.is-empty .composer-dock { box-sizing: border-box; width: min(100%, 724px); padding-left: 18px; padding-right: 18px; }
+
+.moss-home { margin: 0; padding-left: 2px; max-height: min(54vh, 500px); overflow-y: auto; scrollbar-width: thin; padding-bottom: 2px; }
+.moss-plate {
+  display: inline-flex; align-items: center; gap: 10px; margin-bottom: 8px;
+  padding: 6px 10px; border: 1px solid var(--line-strong); border-radius: 0;
+  background: var(--surface-1); color: var(--text);
+  font-family: var(--font-ui); letter-spacing: 0.14em;
+}
+.moss-plate-name { font-weight: 700; font-size: 20px; line-height: 1; text-transform: uppercase; }
+.moss-plate-name.is-moss { color: var(--accent); }
+/* 两面铭牌：正面 550W、背面 MOSS 预转 180°，整牌沿横轴翻一圈正好读出 MOSS（和实物「把 550W 倒过来」同理） */
+.moss-namewrap { display: inline-block; position: relative; transform-style: preserve-3d; min-width: 76px; text-align: left; }
+.moss-namewrap.is-flipped { transform: rotateX(180deg); }
+:root[data-skin="moss"] .moss-host .moss-namewrap { animation: skin-moss-boot 1.6s cubic-bezier(0.2, 0, 0, 1) both; }
+.moss-nameface { backface-visibility: hidden; }
+.moss-name-back { position: absolute; inset: 0; transform: rotateX(180deg); color: var(--accent); }
+@keyframes skin-moss-boot {
+  0% { transform: rotateX(0deg); }
+  55% { transform: rotateX(180deg); }
+  100% { transform: rotateX(180deg); }
+}
+.moss-tabs { display: flex; gap: 0; margin-top: 6px; border: 0.5px solid var(--line); width: fit-content; }
+.moss-tabs > button { padding: 3px 12px; border: 0; border-radius: 0; background: none; color: var(--text-soft); font: 600 12px/1.4 var(--font-mono); letter-spacing: 0.1em; cursor: pointer; }
+.moss-tabs > button:hover { color: var(--text); }
+.moss-tabs > button.is-on { color: var(--accent); background: var(--surface-1); box-shadow: inset 3px 0 0 0 var(--accent); }
+.moss-sub { margin: 0 0 8px; color: var(--text-soft); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; }
+.moss-grid { display: none; grid-template-columns: repeat(3, 1fr); gap: 1px; border: 1px solid var(--line); background: var(--line); margin-bottom: 14px; }
+.moss-tile { background: var(--surface-1); padding: 8px 10px; min-width: 0; }
+.moss-tile-k { display: block; color: var(--text-soft); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+.moss-tile-v { display: block; margin-top: 2px; color: var(--text); font-family: var(--font-mono); font-size: 14px; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.moss-note { margin: 0; color: var(--text-soft); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; }
+.moss-heat { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); gap: 2px; margin-bottom: 6px; height: 64px; }
+.moss-heat > i { min-height: 0; border-radius: 0; background: color-mix(in srgb, var(--text) 9%, transparent); }
+.moss-heat > i.l1 { background: color-mix(in srgb, var(--accent) 25%, var(--surface-1)); }
+.moss-heat > i.l2 { background: color-mix(in srgb, var(--accent) 45%, var(--surface-1)); }
+.moss-heat > i.l3 { background: color-mix(in srgb, var(--accent) 70%, var(--surface-1)); }
+.moss-heat > i.l4 { background: var(--accent); }
+
+/* 左上角字标：之眼小方块 + 窄体大写机名 */
+.moss-brand { display: flex; align-items: center; gap: 8px; height: 30px; color: var(--text); }
+.moss-brand-eye { width: 18px; height: 18px; flex: none; border: 1px solid var(--line-strong); background: var(--surface-2); position: relative; }
+.moss-brand-eye::after { content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--danger); }
+.moss-brand-word { font-family: var(--font-ui); font-weight: 700; font-size: 13px; letter-spacing: 0.22em; }
+
+/* 左下账号行：方头像 initials + 名字 + 下拉角标 */
+.moss-account { display: flex; flex: 1; min-width: 0; align-items: center; gap: 8px; height: 32px; margin-right: 4px; padding: 0 8px; border: 0; border-radius: 0; background: none; color: var(--text); font: 400 13px/1 var(--font-mono); cursor: pointer; letter-spacing: 0.06em; }
+.moss-account:hover { background: color-mix(in srgb, var(--text) 7%, transparent); }
+.moss-account-mark { display: grid; width: 20px; height: 20px; flex: none; place-items: center; border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--text-soft); font: 600 11px/1 var(--font-mono); }
+.moss-account-mark.is-pic { overflow: hidden; background: none; padding: 0; }
+.moss-account-mark.is-pic > img { width: 100%; height: 100%; object-fit: cover; }
+.moss-account-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.moss-account-chev { margin-left: auto; color: var(--text-soft); font-family: var(--font-mono); font-size: 11px; }
+
+/* 框下权限两段：Read / Full 直角段控，选中的亮橙字加左侧竖线；原按钮藏着照样能点 */
+:root[data-skin="moss"] .footer-left > .footer-level,
+:root[data-skin="moss"] .footer-left > .footer-level + .sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+:root[data-skin="moss"] .footer-middle { order: -1; }
+.moss-perm { display: inline-flex; gap: 0; margin-right: 8px; border: 0.5px solid var(--line); }
+.moss-perm > button { padding: 3px 12px; border: 0; border-radius: 0; background: none; color: var(--text-soft); font: 600 12px/1.4 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+.moss-perm > button:hover { color: var(--text); }
+.moss-perm > button.is-on { color: var(--accent); box-shadow: inset 3px 0 0 0 var(--accent); background: var(--surface-1); }
+:root[data-skin="moss"] .footer-left { flex: 1 1 auto; justify-content: flex-end; }
+
+/* 金吉标识与计数：等宽对齐 */
+:root[data-skin="moss"] .ctx-pop { --gold: color-mix(in srgb, var(--accent) 45%, var(--surface-1)); --ribbon: var(--accent); font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) {
+  .moss-host { animation: none; }
+}
+
+/* — 融合 DSH 元素（2026-12-13）— */
+
+/* 体检面板（学 dsh-startup-moss 的 SYSTEM DIAGNOSTICS）：左右两列读数 */
+.moss-diag { border: 0.5px solid var(--line); background: var(--surface-1); margin-bottom: 8px; }
+.moss-diag-head { display: flex; justify-content: space-between; padding: 4px 10px; border-bottom: 0.5px solid var(--line); font: 500 10px/1.6 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-soft); }
+.moss-diag-state { color: var(--accent); }
+.moss-diag-body { display: grid; grid-template-columns: 1fr 1fr; }
+.moss-diag-col { padding: 5px 10px; min-width: 0; }
+.moss-diag-col + .moss-diag-col { border-left: 0.5px solid var(--line); }
+.moss-diag-row { display: flex; justify-content: space-between; gap: 12px; padding: 1px 0; font: 400 11.5px/1.45 var(--font-mono); }
+.moss-diag-k { color: var(--text-soft); letter-spacing: 0.12em; }
+.moss-diag-v { color: var(--text); font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 核心模型一行：状态 + 下载按钮（只在缺的时候能点） */
+.moss-models { border: 0.5px solid var(--line); background: var(--surface-1); margin-bottom: 8px; }
+.moss-models-rows { padding: 5px 10px; }
+.moss-model-v { color: var(--text-soft); font-variant-numeric: tabular-nums; letter-spacing: 0.12em; }
+.moss-model-v.is-ok { color: var(--accent); }
+.moss-model-note { margin: 0; padding: 0 10px; font: 400 11px/1.5 var(--font-mono); color: var(--text-soft); }
+.moss-model-note:empty { display: none; }
+.moss-model-btn { display: block; margin: 6px 10px 8px; padding: 3px 12px; border: 0.5px solid var(--accent); border-radius: 2px; background: transparent; color: var(--accent); font: 600 11px/1.6 var(--font-ui); letter-spacing: 0.12em; cursor: pointer; }
+.moss-model-btn:hover:not(:disabled) { background: var(--accent); color: var(--surface); }
+.moss-model-btn:disabled { border-color: var(--line); color: var(--text-soft); cursor: default; }
+
+/* 设置页那一页「MOSS 模型」：照设置页的行来，别处不再套边框 */
+.moss-models-page .moss-model-note { margin: 2px 0 0; padding: 0; font: 400 11.5px/1.6 var(--font-mono); color: var(--text-soft); letter-spacing: 0.02em; }
+.moss-models-page .moss-model-note:empty { display: none; }
+.moss-models-page .moss-model-v { color: var(--text-soft); font: 500 11.5px/1.6 var(--font-mono); letter-spacing: 0.1em; }
+.moss-models-page .moss-model-v.is-ok { color: var(--accent); }
+.moss-models-actions { display: flex; gap: 8px; margin-top: 10px; }
+
+@media (max-width: 560px) { .moss-diag-body { grid-template-columns: 1fr; } .moss-diag-col + .moss-diag-col { border-left: 0; border-top: 0.5px solid var(--line); } }
+
+/* 开机日志短序列（学 dsh-startup-moss 的终端日志，压到 ~2.4s，不学 12 秒电影） */
+.moss-bootlog { display: none; }
+:root[data-skin="moss"] .moss-bootlog { display: block; margin: 0 0 8px; padding: 6px 10px; border: 0.5px solid var(--line); background: var(--surface-1); font: 400 10.5px/1.55 var(--font-mono); color: var(--text-soft); letter-spacing: 0.04em; }
+.moss-bootlog > div { opacity: 0; }
+:root[data-skin="moss"] .moss-host ~ .moss-bootlog > div { opacity: 1; animation: skin-moss-log 2.4s steps(1) both; }
+:root[data-skin="moss"] .moss-host ~ .moss-bootlog > div:nth-child(2) { animation-delay: 0.35s; }
+:root[data-skin="moss"] .moss-host ~ .moss-bootlog > div:nth-child(3) { animation-delay: 0.7s; }
+:root[data-skin="moss"] .moss-host ~ .moss-bootlog > div:nth-child(4) { animation-delay: 1.05s; }
+:root[data-skin="moss"] .moss-host ~ .moss-bootlog > div:nth-child(5) { animation-delay: 1.4s; color: var(--accent); }
+@keyframes skin-moss-log { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .moss-bootlog > div { opacity: 1; animation: none; } }

@@ -1,0 +1,46 @@
+{
+  "id": "moss-bundle",
+  "version": "0.5.2",
+  "name": {
+    "zh": "领航员 · MOSS / 550W",
+    "en": "Navigator · MOSS / 550W",
+    "ja": "ナビゲーター · MOSS / 550W"
+  },
+  "summary": {
+    "zh": "深灰军工指挥台：正交细线、零圆角，MOSS 红管选中与告警，橙只做点火提示",
+    "en": "Deep-gray flight console: orthogonal hairlines, zero radius; Jupiter orange for selection, MOSS red for alarms and the eye",
+    "ja": "深灰の管制台風:直線のヘアライン、角丸ゼロ。木星オレンジが選択、MOSSレッドが警報とレンズ"
+  },
+  "kind": "optional",
+  "description": {
+    "zh": "一套配色方案「领航员」（深色深灰底 #121212、面板 #1A1A1A、字 #F5F5F0；浅色暖纸底 + 深炮铜字）和一个主题「领航员 · MOSS / 550W」（正交细线分组框、零圆角、无阴影无模糊、Rajdhani 窄体大写标签、等宽数字）。吉祥物是 550W 光学传感器「之眼」：白金属壳、黑镜筒、红虹膜，五种状态（待机/观察/分析/输出/告警）。打开主题时有个 550W 铭牌翻转成 MOSS 的开机序列（融合 DSH 的 550W 核心终端：终端日志逐行落下 → CORE READY，约 2.4 秒），首页带 SYSTEM DIAGNOSTICS 体检面板，输入框带 HUD 四角括号。视觉规范照《流浪地球2》制作手记的公开拆解重建（深灰、正交、思源黑体 + Rajdhani），之眼结构照宇视枪球摄像机改制的实物道具（中央大镜头、左上三颗红 LED、550W 铭牌）。本包是粉丝致敬作品，与电影版权方无关联。字体 Rajdhani 随包带着（SIL OFL 1.1），中文走系统思源黑体回退。"
+  },
+  "text": {
+    "zh": {
+      "name": "领航员 · MOSS / 550W",
+      "palette": "领航员",
+      "mascot": "MOSS 之眼（550W 光学传感器）"
+    },
+    "en": {
+      "name": "Navigator · MOSS / 550W",
+      "palette": "Navigator",
+      "mascot": "MOSS Eye (550W optical sensor)"
+    },
+    "ja": {
+      "name": "ナビゲーター · MOSS / 550W",
+      "palette": "ナビゲーター",
+      "mascot": "MOSS の眼（550W 光学センサー）"
+    }
+  },
+  "inject": [
+    "slots",
+    "core",
+    "storage",
+    "skin~",
+    "settings~",
+    "host?"
+  ],
+  "styles": [
+    "style.css"
+  ]
+}
