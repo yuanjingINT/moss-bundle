@@ -1,0 +1,53 @@
+# MOSS 全家桶：人格 + 网页主题 + 语音识别引擎 + MOSS 声线朗读引擎，一个包装齐。
+# 只做朗读：把 MOSS 的声线接进 tts.engine。语音识别用 Miyu 自带的引擎（SenseVoice），这里不碰。
+[package]
+version = "0.5.1"
+targets = ["linux-x86_64", "linux-aarch64", "macos-aarch64"]
+protocol = [1, 1]
+name = { en = "MOSS bundle: persona, theme, voice", zh = "MOSS 全家桶：人格、主题、声线", ja = "MOSS セット：ペルソナ・テーマ・声" }
+summary = { en = "MOSS persona, the Navigator web skin, and the MOSS voice for read-aloud; recognition stays on Miyu's own engine", zh = "MOSS 人格、领航员网页主题，以及朗读用的 MOSS 声线；识别交给 Miyu 自带的引擎", ja = "MOSS ペルソナ、ナビゲーターのテーマ、読み上げの MOSS の声。認識は Miyu 標準のエンジン" }
+author = "yuanjingINT"
+upstream = "https://huggingface.co/OpenMOSS/moss-vits-model"
+icon = "eye"
+logo = "art/logo.webp"
+
+# 网页部分：进程型包用一般的 [web] 挂网页资源，皮肤和配色由 web/index.js 在运行时注册。
+[web]
+dir = "web"
+
+[page]
+dir = "page"
+
+[command]
+name = "moss-bundle"
+program = "miyu-moss-engine"
+about = { en = "MOSS engine: show the speech models, device and readiness", zh = "MOSS 引擎：查看识别与声线模型、设备和就绪状态", ja = "MOSS エンジン：モデル・デバイス・準備状態を表示" }
+
+[process]
+args = ["serve"]
+start = "always"
+# 本机推理，不经核心联网；不提供工具。
+capabilities = []
+
+# 接进「朗读」的引擎插口。
+[export]
+plugs = ["tts.engine"]
+methods = ["tts.engine.synthesize", "tts.engine.voices"]
+
+[settings.tts_model]
+hidden = true
+type = "text"
+max = 500
+default = "~/models/moss-vits"
+applies = "now"
+name = { en = "Voice model folder", zh = "声线模型目录", ja = "声線モデルのフォルダー" }
+description = { en = "Folder holding moss.pth and config.json from OpenMOSS/moss-vits-model.", zh = "放 moss.pth 和 config.json 的目录（来自 OpenMOSS/moss-vits-model）。", ja = "moss.pth と config.json を置いたフォルダー。" }
+
+[settings.device]
+hidden = true
+type = "option"
+choices = ["auto", "cuda", "cpu"]
+default = "auto"
+applies = "now"
+name = { en = "Device", zh = "推理设备", ja = "推論デバイス" }
+description = { en = "auto uses the GPU when CUDA is available.", zh = "auto 在 CUDA 可用时用显卡。", ja = "auto は CUDA があれば GPU を使います。" }
