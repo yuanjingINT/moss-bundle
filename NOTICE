@@ -1,0 +1,28 @@
+moss-bundle —— Miyu 的 MOSS 全家桶（人格 + 主题 + 语音）
+=======================================================
+
+本包不含模型权重，权重由使用者自行下载：
+- 声线：https://huggingface.co/OpenMOSS/moss-vits-model （明确禁止商用）
+
+第三方内容：
+- web/body.js、web/sprite.js：Miyu 网页吉祥物的官方共享播放器（各包各放一份）。
+- web/fonts/：Rajdhani，SIL Open Font License 1.1。
+- vendor/lib/：VITS 推理代码，改自 open-moss/moss-tts-service；其文本处理部分来自
+  tacotron / keithito（MIT）。上游仓库没有 LICENSE 声明，本包只对自己写的部分主张 MIT。
+- web/mascot/：之眼帧图为程序自绘，不含电影素材。
+
+「MOSS」「550W」「流浪地球」等名称属于其权利人。本包是第三方致敬作品，
+与电影版权方、OpenMOSS 均无关联；声线权重及其衍生物的一切后果由使用者承担。
+
+人格提示词的参考来源
+--------------------
+550W 完整版人格（personas/moss-550w）的骨架参考了社区已有的几份成熟提示词，
+措辞为本包重写，结构与取舍思路参考如下：
+
+- yunloong-Y/AI-Skills 的 moss-550w（CC BY-NC-SA 4.0）：硬边界、语言指纹、因果链四步、
+  输出模板、人设降级触发、温度刻度与退化纠正表。
+- AndyNull/moss-skill（MIT）：认知操作系统写法、表达 DNA、禁用词表、句式模板。
+- kondius.cn 人设广场「流浪地球moss人设 1.0测试版」：元指令、概率评估、权限拒绝的简述风格。
+- Ollama 社区 550W 模型自带的 system prompt（百科式短设定）。
+
+本包没有逐字复制上述内容；如需在自己的项目里使用它们的原文，请遵守各自许可。

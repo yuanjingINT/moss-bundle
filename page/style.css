@@ -1,0 +1,129 @@
+/* 软件后台里的一页：全部颜色取自网页（page.js 照 context 写进自定义属性），兜底是 MOSS 深空灰。 */
+:root {
+  --accent: #ff3d1f;
+  --surface: #04070c;
+  --surface-2: #0b1220;
+  --text: #e9f1fa;
+  --text-soft: #93a6ba;
+  --line: rgba(150, 200, 255, 0.18);
+  --danger: #ff5a4d;
+  --mono: "JetBrains Mono", "Share Tech Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --ui: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--ui);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app { max-width: 760px; padding: 22px 24px 40px; }
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 0.5px solid var(--line);
+}
+
+.title {
+  font: 500 13px/1.4 var(--mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.state {
+  font: 500 11px/1.6 var(--mono);
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+
+.lead {
+  margin: 12px 0 18px;
+  color: var(--text-soft);
+  font-size: 12.5px;
+}
+
+.group { border: 0.5px solid var(--line); background: var(--surface-2); }
+
+h2 {
+  margin: 0;
+  padding: 7px 14px;
+  border-bottom: 0.5px solid var(--line);
+  font: 500 10px/1.6 var(--mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.rows { padding: 4px 14px; }
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+}
+
+.row + .row { border-top: 0.5px solid var(--line); }
+
+.text { min-width: 0; }
+
+.name { font-size: 13.5px; }
+
+.path {
+  margin-top: 2px;
+  font: 400 11.5px/1.5 var(--mono);
+  color: var(--text-soft);
+  overflow-wrap: anywhere;
+}
+
+.value {
+  flex: none;
+  font: 500 11.5px/1.6 var(--mono);
+  letter-spacing: 0.1em;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.value.is-ok { color: var(--accent); }
+
+.note {
+  margin: 0;
+  padding: 0 14px;
+  font: 400 11.5px/1.6 var(--mono);
+  color: var(--text-soft);
+}
+
+.note:empty { display: none; }
+
+.btn {
+  display: inline-block;
+  margin: 12px 14px 14px;
+  padding: 6px 16px;
+  border: 0.5px solid var(--accent);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--accent);
+  font: 600 12px/1.5 var(--mono);
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) { background: var(--accent); color: var(--surface); }
+.btn:disabled { border-color: var(--line); color: var(--text-soft); cursor: default; }
+
+/* 浅色那边网页给的颜色偏白，边框要压深一点才看得见 */
+:root[data-theme="light"] .group { border-color: rgba(0, 0, 0, 0.18); }
+:root[data-theme="light"] h2,
+:root[data-theme="light"] .row + .row { border-color: rgba(0, 0, 0, 0.12); }
