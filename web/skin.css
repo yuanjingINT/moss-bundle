@@ -1,0 +1,90 @@
+/* 主题「领航员 · MOSS / 550W」的部件样式：每条都在 :root[data-skin="moss"] 下面、只挑部件名。
+   融合 DSH 元素（2026-12-13）：输入框 HUD 四角括号（学 dsh-startup-moss2），铭牌翻转与体检面板在 home.js/style.css。
+   视觉语言取自《流浪地球2》制作手记的公开拆解：深灰底、正交细线分组框、零圆角、无阴影无模糊；
+   红只给告警和那只眼睛，橙是主色管选中与告警，中黄只做计量。字体 Rajdhani 随包带着（SIL OFL 1.1）。 */
+@font-face { font-family: "MOSS Rajdhani"; src: url("fonts/Rajdhani-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "MOSS Rajdhani"; src: url("fonts/Rajdhani-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "MOSS Rajdhani"; src: url("fonts/Rajdhani-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+/* 回答里的标题：窄体大写、宽字距，像舱壁喷印编号；不加下划线边 */
+:root[data-skin="moss"] [data-part="markdown.body-h2"],
+:root[data-skin="moss"] [data-part="markdown.body-h3"],
+:root[data-skin="moss"] [data-part="markdown.body-h4"] { letter-spacing: 0.06em; text-transform: uppercase; border-bottom: 0; padding-bottom: 0; }
+
+/* 输入框：单行横排，正交直角，聚焦只靠边框变亮不靠影 */
+:root[data-skin="moss"] [data-part="composer"] { display: flex; flex-wrap: wrap; align-items: flex-end; box-shadow: none; border-radius: 0; }
+:root[data-skin="moss"] [data-part="composer"] > div:has(+ div > [data-part="composer.input"]) { flex: 0 0 100%; }
+:root[data-skin="moss"] [data-part="composer"]:focus-within { box-shadow: inset 0 0 0 1px var(--line-strong); }
+:root[data-skin="moss"] [data-part="composer"] > div:has(> [data-part="composer.input"]) { flex: 1 1 60%; min-width: 0; }
+:root[data-skin="moss"] [data-part="composer.bar"] { flex: none; padding: 0 4px 4px 0; }
+:root[data-skin="moss"] [data-part="composer.input"] { padding-bottom: 9px; min-height: calc(18px + 22.5px * var(--text-scale)); border-radius: 0; }
+:root[data-skin="moss"] [data-part="composer.send"] { width: 30px; height: 30px; border-radius: 2px; }
+:root[data-skin="moss"] [data-part="composer"][data-state="taken"] { display: block; }
+
+/* 发送按钮画成准星方框：静止是空方框，正在跑时中间是实心红方块（主色） */
+:root[data-skin="moss"] [data-part="composer.send"] > svg { width: 16px; height: 16px; }
+:root[data-skin="moss"] [data-part="composer.send"]:not([data-state="disabled"]) { color: var(--accent); }
+
+/* 表格：正交细线、无圆角，表头深一档 */
+:root[data-skin="moss"] [data-part="table"] { border: 1px solid var(--line); border-radius: 0; overflow: hidden; }
+
+/* 框下面那一行：等宽小字、灰，像设备状态栏 */
+:root[data-skin="moss"] [data-part="composer.footer"],
+:root[data-skin="moss"] [data-part="composer.footer"] * { font-family: var(--font-mono); }
+:root[data-skin="moss"] [data-part="composer.footer"] { color: var(--text-soft); font-size: 12px; letter-spacing: 0.04em; }
+
+/* 提问那一排小按钮（人格/预设/工作区）：直角细框，悬停只亮边 */
+:root[data-skin="moss"] [data-part="chip"] { border-radius: 2px; box-shadow: none; letter-spacing: 0.08em; text-transform: uppercase; }
+:root[data-skin="moss"] [data-part="chip.active"] { box-shadow: inset 3px 0 0 0 var(--accent); }
+
+/* 回答上方的收起行：等宽灰字；失败才亮红，并带状态词不只靠颜色 */
+:root[data-skin="moss"] [data-part="tl.summary"] { font-family: var(--font-mono); font-size: 12px; color: var(--text-soft); }
+:root[data-skin="moss"] [data-part="tl.summary-text"] { color: var(--text-soft); }
+:root[data-skin="moss"] [data-part="tl.summary"][data-state="failed"] { color: var(--danger); }
+:root[data-skin="moss"] [data-part="tl.summary"][data-state="failed"] [data-part="tl.summary-text"] { color: var(--danger); }
+
+/* 你的话：直角、无影 */
+:root[data-skin="moss"] [data-part="message.user"] { border-radius: 0; box-shadow: none; }
+
+/* 跳到底部的小钮：改成直角方钮，停在输入框正上方居中（原位在右上角会和之眼顶住） */
+:root[data-skin="moss"] [data-part="composer"] [data-state="jump"] { border-radius: 2px; }
+
+/* 右栏卡片：正交细线、无影；数字一律等宽对齐 */
+:root[data-skin="moss"] [data-part="dash.card"] { border-radius: 0; box-shadow: none; }
+:root[data-skin="moss"] [data-part="dash.empty"] { border-radius: 0; box-shadow: none; }
+:root[data-skin="moss"] [data-part="dash.title"] { letter-spacing: 0.08em; text-transform: uppercase; }
+:root[data-skin="moss"] [data-part="dash.count"],
+:root[data-skin="moss"] [data-part="dash.time"],
+:root[data-skin="moss"] [data-part="dash.id"],
+:root[data-skin="moss"] [data-part="dash.lines"] { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+:root[data-skin="moss"] [data-part="side.column"][data-state="overlay"] { border: 1px solid var(--line); box-shadow: none; }
+
+/* 语音钮：直角方钮，录音时只有边框与图标转橙，红不外借 */
+:root[data-skin="moss"] [data-part="voice.mic"] { border-radius: 2px; box-shadow: none; }
+:root[data-skin="moss"] [data-part="voice.mic"][data-state="recording"] { color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+
+/* 左栏品牌位与会话行：窄体大写、宽字距；选中行左侧一道橙竖线 */
+:root[data-skin="moss"] [data-part="brand.identity"] { font-family: var(--font-ui); letter-spacing: 0.14em; text-transform: uppercase; }
+:root[data-skin="moss"] [data-part="sidebar.item"] { border-radius: 0; }
+:root[data-skin="moss"] [data-part="item.selected"] { box-shadow: inset 3px 0 0 0 var(--accent); }
+:root[data-skin="moss"] [data-part="item.active"] { box-shadow: inset 3px 0 0 0 var(--accent); }
+
+/* 模型菜单搜索框：平底细线 */
+:root[data-skin="moss"] [data-part="model.menu"] [data-part="field"] { border-radius: 0; box-shadow: inset 0 0 0 1px var(--line); }
+
+/* HUD 四角括号（学 dsh-startup-moss2 的玻璃 HUD）：输入框四角各一根短线，聚焦时亮红 */
+:root[data-skin="moss"] [data-part="composer"] { position: relative; }
+:root[data-skin="moss"] [data-part="composer"]::before,
+:root[data-skin="moss"] [data-part="composer"]::after {
+  content: ""; position: absolute; width: 14px; height: 14px; pointer-events: none; opacity: 0.55;
+}
+:root[data-skin="moss"] [data-part="composer"]::before {
+  left: -1px; top: -1px;
+  border-left: 2px solid var(--line-strong); border-top: 2px solid var(--line-strong);
+}
+:root[data-skin="moss"] [data-part="composer"]::after {
+  right: -1px; bottom: -1px;
+  border-right: 2px solid var(--line-strong); border-bottom: 2px solid var(--line-strong);
+}
+:root[data-skin="moss"] [data-part="composer"]:focus-within::before,
+:root[data-skin="moss"] [data-part="composer"]:focus-within::after { border-color: var(--accent); opacity: 1; }

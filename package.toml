@@ -1,0 +1,56 @@
+# MOSS 全家桶：人格 + 网页主题 + 语音识别引擎 + MOSS 声线朗读引擎，一个包装齐。
+# 识别与朗读跑在同一个进程里（一个包只能带一个程序），两套模型各自第一次用到时才加载。
+[package]
+version = "0.4.0"
+targets = ["linux-x86_64", "linux-aarch64", "macos-aarch64"]
+protocol = [1, 1]
+name = { en = "MOSS bundle: persona, theme, speech", zh = "MOSS 全家桶：人格、主题、语音", ja = "MOSS セット：ペルソナ・テーマ・音声" }
+summary = { en = "MOSS persona, the Navigator web skin, MOSS speech-to-text and the MOSS voice for read-aloud", zh = "MOSS 人格、领航员网页主题、MOSS 语音识别、MOSS 声线朗读", ja = "MOSS ペルソナ、ナビゲーターのテーマ、音声認識、読み上げの声" }
+author = "yuanjingINT"
+upstream = "https://github.com/openmoss/MOSS-Transcribe-Diarize"
+icon = "eye"
+logo = "art/logo.webp"
+
+# 网页部分：进程型包用一般的 [web] 挂网页资源，皮肤和配色由 web/index.js 在运行时注册。
+[web]
+dir = "web"
+
+[command]
+name = "moss-bundle"
+program = "miyu-moss-engine"
+about = { en = "MOSS engine: show the speech models, device and readiness", zh = "MOSS 引擎：查看识别与声线模型、设备和就绪状态", ja = "MOSS エンジン：モデル・デバイス・準備状態を表示" }
+
+[process]
+args = ["serve"]
+start = "always"
+# 本机推理，不经核心联网；不提供工具。
+capabilities = []
+
+# 接进「语音输入」和「朗读」的引擎插口。
+[export]
+plugs = ["stt.engine", "tts.engine"]
+methods = ["stt.engine.transcribe", "tts.engine.synthesize", "tts.engine.voices"]
+
+[settings.stt_model]
+type = "text"
+max = 500
+default = "~/models/MOSS-Transcribe-Diarize"
+applies = "now"
+name = { en = "Speech recognition model", zh = "语音识别模型目录", ja = "音声認識モデルのフォルダー" }
+description = { en = "Folder holding MOSS-Transcribe-Diarize, or a Hugging Face repo id.", zh = "放 MOSS-Transcribe-Diarize 的目录，也可以填 Hugging Face 仓库编号。", ja = "MOSS-Transcribe-Diarize のフォルダー、または Hugging Face のリポジトリ ID。" }
+
+[settings.tts_model]
+type = "text"
+max = 500
+default = "~/models/moss-vits"
+applies = "now"
+name = { en = "Voice model folder", zh = "声线模型目录", ja = "声線モデルのフォルダー" }
+description = { en = "Folder holding moss.pth and config.json from OpenMOSS/moss-vits-model.", zh = "放 moss.pth 和 config.json 的目录（来自 OpenMOSS/moss-vits-model）。", ja = "moss.pth と config.json を置いたフォルダー。" }
+
+[settings.device]
+type = "option"
+choices = ["auto", "cuda", "cpu"]
+default = "auto"
+applies = "now"
+name = { en = "Device", zh = "推理设备", ja = "推論デバイス" }
+description = { en = "auto uses the GPU when CUDA is available.", zh = "auto 在 CUDA 可用时用显卡。", ja = "auto は CUDA があれば GPU を使います。" }
