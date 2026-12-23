@@ -1,0 +1,338 @@
+/* 登录那几屏的 MOSS 一套（配合「领航员 · MOSS / 550W」主题）。
+ *
+ * 网页开始画登录页时，主题包还没加载，所以这里只认网页记着的 `data-skin="moss"`
+ * （`boot.js` 照这台浏览器上次用的皮肤先写在根上）。用过这套主题的浏览器会命中，
+ * 全新设备第一次登录还是默认样子——那时它还不可能知道你想用哪套皮肤。
+ *
+ * 深空底、工程网格、0.5px 冷光细线、HUD 角标、等宽小字；MOSS 红只作灯、聚焦与主操作。 */
+:root[data-skin="moss"] .si {
+  --si-paper: #04070c;
+  --si-card: #0b1220;
+  --si-ink: #e9f1fa;
+  --si-soft: #93a6ba;
+  --si-faint: #6f8299;
+  --si-line: rgba(150, 200, 255, 0.18);
+  --si-line-soft: rgba(150, 200, 255, 0.10);
+  --si-danger: #ff5a4d;
+  --si-accent: #ff3d1f;
+  --si-accent-soft: #ff6a52;
+  --si-mono: var(--font-mono, ui-monospace, "Cascadia Mono", Consolas, monospace);
+
+  color: var(--si-ink);
+  font-family: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  background-color: var(--si-paper);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(150, 200, 255, 0.05) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(90deg, rgba(150, 200, 255, 0.032) 0 1px, transparent 1px 34px);
+  background-size: auto;
+}
+
+/* 右下角大号 550W 水印：只描边，不抢登录卡 */
+:root[data-skin="moss"] .si::before {
+  content: "550W";
+  position: absolute;
+  right: max(10px, 3vw);
+  bottom: 10px;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  font: 700 clamp(120px, 22vw, 220px)/0.82 var(--si-mono);
+  letter-spacing: 0.02em;
+  color: rgba(150, 200, 255, 0.045);
+  -webkit-text-stroke: 1px rgba(150, 200, 255, 0.11);
+}
+
+:root[data-skin="moss"] .si-col {
+  z-index: 1;
+  width: min(480px, 100%);
+  padding: calc(34px * var(--space)) calc(32px * var(--space)) calc(28px * var(--space));
+  border: 0.5px solid var(--si-line);
+  background: linear-gradient(180deg, rgba(11, 18, 32, 0.97), rgba(6, 11, 19, 0.95));
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(233, 241, 250, 0.045);
+}
+
+/* HUD 四角短杠：两端各一横一竖，只在角上，不连成边框 */
+:root[data-skin="moss"] .si-col::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--si-accent), var(--si-accent)),
+    linear-gradient(var(--si-accent), var(--si-accent)),
+    linear-gradient(var(--si-accent), var(--si-accent)),
+    linear-gradient(var(--si-accent), var(--si-accent));
+  background-position: left top, left top, right bottom, right bottom;
+  background-size: 20px 2px, 2px 20px, 20px 2px, 2px 20px;
+  background-repeat: no-repeat;
+}
+
+:root[data-skin="moss"] .si-mascot { display: none; }
+
+/* 剪影位换成电影里的 550W 光学传感器特写（图片和这份 CSS 同目录）。
+   图片加载失败时，下面两层径向光斑仍在，不会留一块白。 */
+:root[data-skin="moss"] .si.is-login .si-mark {
+  display: block;
+  width: 100%;
+  height: 148px;
+  margin-bottom: calc(20px * var(--space));
+  border: 0.5px solid var(--si-line);
+  border-radius: 2px;
+  background-color: #11161f;
+  background-image:
+    linear-gradient(180deg, rgba(4, 7, 12, 0) 55%, rgba(4, 7, 12, 0.58)),
+    url("moss-550w.webp"),
+    radial-gradient(circle at 68% 46%, var(--si-accent) 0 4px, rgba(255, 61, 31, 0.30) 5px 8px, transparent 9px),
+    radial-gradient(circle at 68% 46%, transparent 0 26px, rgba(233, 241, 250, 0.14) 27px 29px, transparent 30px);
+  background-position: center, center 42%, center, center;
+  background-size: cover, cover, 46px 46px, 92px 92px;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 0 0 1px rgba(4, 7, 12, 0.35);
+  -webkit-mask: none;
+  mask: none;
+}
+
+/* 登录标题：原文是“登录 Miyu”。MOSS 皮肤下只在登录屏换成“登录 550W”；
+   引导/设置访问密码几屏共用同一标题类，那里不换。 */
+:root[data-skin="moss"] .si.is-login .si-title {
+  font-size: 0;
+  line-height: 1.2;
+}
+:root[data-skin="moss"] .si.is-login .si-title::after {
+  content: "登录 550W";
+  font-size: calc(29px * var(--text-scale));
+  font-weight: 650;
+  letter-spacing: 0.015em;
+}
+
+/* 登录卡底下的一行状态字：借 MOSS 操作系统页面的页脚口气 */
+:root[data-skin="moss"] .si.is-login .si-title::before {
+  content: "ROOT SERVER // OPTICAL SENSOR";
+  display: block;
+  margin-bottom: 10px;
+  color: var(--si-accent-soft);
+  font: 500 10px/1 var(--si-mono);
+  letter-spacing: 0.28em;
+}
+
+:root[data-skin="moss"] .si-title {
+  font: 650 calc(29px * var(--text-scale))/1.2 var(--font-ui);
+  letter-spacing: 0.015em;
+}
+
+:root[data-skin="moss"] .si-sub {
+  color: var(--si-soft);
+  font-size: calc(13.5px * var(--text-scale));
+}
+
+:root[data-skin="moss"] .si-where { letter-spacing: 0.18em; text-transform: uppercase; }
+
+/* 登录页卡片底部状态行 */
+:root[data-skin="moss"] .si.is-login .si-col::after {
+  content: "SECURE CHANNEL // HUMAN IN THE LOOP";
+  display: block;
+  margin-top: calc(18px * var(--space));
+  padding-top: calc(10px * var(--space));
+  border-top: 0.5px solid var(--si-line-soft);
+  color: var(--si-faint);
+  font: 500 9.5px/1.5 var(--si-mono);
+  letter-spacing: 0.24em;
+  text-align: center;
+}
+
+/* 引导步骤条：细线，当前段转红 */
+:root[data-skin="moss"] .si-steps li { height: 2px; background: var(--si-line-soft); }
+:root[data-skin="moss"] .si-steps li.is-now { background: var(--si-accent); }
+
+:root[data-skin="moss"] .si-body { margin-top: calc(26px * var(--space)); gap: calc(12px * var(--space)); contains: layout; }
+
+:root[data-skin="moss"] .si-input {
+  height: 48px;
+  padding: 0 calc(14px * var(--space));
+  border: 0.5px solid var(--si-line);
+  border-radius: 2px;
+  background: rgba(4, 7, 12, 0.68);
+  font: calc(15px * var(--text-scale)) var(--si-mono);
+  letter-spacing: 0.04em;
+  caret-color: var(--si-accent);
+}
+
+:root[data-skin="moss"] .si-input::placeholder { color: var(--si-faint); letter-spacing: 0.06em; }
+
+/* 聚焦：左边一条红 tick，比整圈描边安静 */
+:root[data-skin="moss"] .si-input:focus {
+  border-color: rgba(255, 61, 31, 0.72);
+  box-shadow: inset 3px 0 0 var(--si-accent);
+}
+
+/* 主按钮：描边红，悬停实心；不做整块大红 */
+:root[data-skin="moss"] .si-btn {
+  height: 48px;
+  border: 1px solid rgba(255, 61, 31, 0.78);
+  border-radius: 2px;
+  background: transparent;
+  color: #ffb2a3;
+  font: 600 calc(14px * var(--text-scale)) var(--si-mono);
+  letter-spacing: 0.30em;
+  text-indent: 0.30em;
+}
+
+:root[data-skin="moss"] .si-btn:hover:not(:disabled) { background: var(--si-accent); color: #180603; }
+:root[data-skin="moss"] .si-btn:active:not(:disabled) { transform: translateY(1px); }
+:root[data-skin="moss"] .si-btn:focus-visible { outline: 1px solid var(--si-accent); outline-offset: 3px; }
+:root[data-skin="moss"] .si-btn:disabled { border: 1px dashed var(--si-faint); background: transparent; color: var(--si-faint); }
+
+:root[data-skin="moss"] .si-keep {
+  color: var(--si-soft);
+  font: calc(12.5px * var(--text-scale)) var(--si-mono);
+  letter-spacing: 0.05em;
+}
+
+:root[data-skin="moss"] .si-check { border: 0.5px solid var(--si-line); border-radius: 2px; }
+:root[data-skin="moss"] .si-check:checked { border-color: var(--si-accent); background-color: var(--si-accent); }
+:root[data-skin="moss"] .si-check:focus-visible { outline: 1px solid var(--si-accent); outline-offset: 2px; }
+
+:root[data-skin="moss"] .si-eye { color: var(--si-faint); }
+:root[data-skin="moss"] .si-eye:hover,
+:root[data-skin="moss"] .si-eye[aria-pressed="true"] { color: var(--si-accent); }
+
+:root[data-skin="moss"] .si-corner {
+  border: 0.5px solid var(--si-line);
+  border-radius: 2px;
+  background: rgba(11, 18, 32, 0.84);
+  color: var(--si-soft);
+}
+:root[data-skin="moss"] .si-corner:hover,
+:root[data-skin="moss"] .si-corner:focus-visible { border-color: rgba(255, 61, 31, 0.72); color: var(--si-accent); }
+
+:root[data-skin="moss"] .si-note,
+:root[data-skin="moss"] .si-link {
+  font-family: var(--si-mono);
+  letter-spacing: 0.05em;
+}
+
+:root[data-skin="moss"] .si-link:hover { color: var(--si-accent-soft); }
+
+:root[data-skin="moss"] .si-error {
+  padding-left: 10px;
+  border-left: 3px solid var(--si-danger);
+  font-family: var(--si-mono);
+  font-size: calc(12.5px * var(--text-scale));
+  letter-spacing: 0.03em;
+}
+
+:root[data-skin="moss"] .si-face { border-radius: 2px; background: var(--si-accent); color: #180603; }
+
+/* 浅色：系统浅色、或根上 data-scheme=light、或右上角点过浅色时 */
+@media (prefers-color-scheme: light) {
+  :root[data-skin="moss"]:not([data-si-scheme="dark"]) .si {
+    --si-paper: #edf2f8;
+    --si-card: #ffffff;
+    --si-ink: #101826;
+    --si-soft: #5b6a7d;
+    --si-faint: #8a99ad;
+    --si-line: rgba(38, 62, 92, 0.20);
+    --si-line-soft: rgba(38, 62, 92, 0.10);
+    --si-danger: #b93418;
+    --si-accent: #c23318;
+    --si-accent-soft: #a82c14;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(38, 62, 92, 0.055) 0 1px, transparent 1px 34px),
+      repeating-linear-gradient(90deg, rgba(38, 62, 92, 0.035) 0 1px, transparent 1px 34px);
+  }
+  :root[data-skin="moss"]:not([data-si-scheme="dark"]) .si::before {
+    color: rgba(38, 62, 92, 0.05);
+    -webkit-text-stroke-color: rgba(38, 62, 92, 0.13);
+  }
+  :root[data-skin="moss"]:not([data-si-scheme="dark"]) .si-col {
+    background: linear-gradient(180deg, #ffffff, #f4f8fc);
+    box-shadow: 0 24px 70px rgba(38, 62, 92, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+  :root[data-skin="moss"]:not([data-si-scheme="dark"]) .si-input { background: #f8fbfe; }
+  :root[data-skin="moss"]:not([data-si-scheme="dark"]) .si-btn { color: #a82c14; }
+  :root[data-skin="moss"]:not([data-si-scheme="dark"]) .si-btn:hover:not(:disabled) { color: #ffffff; }
+  :root[data-skin="moss"]:not([data-si-scheme="dark"]) .si-corner { background: rgba(255, 255, 255, 0.88); }
+}
+:root[data-skin="moss"][data-scheme="light"] .si,
+:root[data-skin="moss"][data-si-scheme="light"] .si {
+  --si-paper: #edf2f8;
+  --si-card: #ffffff;
+  --si-ink: #101826;
+  --si-soft: #5b6a7d;
+  --si-faint: #8a99ad;
+  --si-line: rgba(38, 62, 92, 0.20);
+  --si-line-soft: rgba(38, 62, 92, 0.10);
+  --si-danger: #b93418;
+  --si-accent: #c23318;
+  --si-accent-soft: #a82c14;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(38, 62, 92, 0.055) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(90deg, rgba(38, 62, 92, 0.035) 0 1px, transparent 1px 34px);
+}
+:root[data-skin="moss"][data-scheme="light"] .si::before,
+:root[data-skin="moss"][data-si-scheme="light"] .si::before {
+  color: rgba(38, 62, 92, 0.05);
+  -webkit-text-stroke-color: rgba(38, 62, 92, 0.13);
+}
+:root[data-skin="moss"][data-scheme="light"] .si-col,
+:root[data-skin="moss"][data-si-scheme="light"] .si-col {
+  background: linear-gradient(180deg, #ffffff, #f4f8fc);
+  box-shadow: 0 24px 70px rgba(38, 62, 92, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+:root[data-skin="moss"][data-scheme="light"] .si.is-login .si-mark,
+:root[data-skin="moss"][data-si-scheme="light"] .si.is-login .si-mark {
+  background:
+    linear-gradient(180deg, rgba(4, 7, 12, 0) 55%, rgba(4, 7, 12, 0.58)),
+    url("moss-550w.webp"),
+    radial-gradient(circle at 68% 46%, var(--si-accent) 0 4px, rgba(194, 51, 24, 0.22) 5px 8px, transparent 9px),
+    radial-gradient(circle at 68% 46%, transparent 0 26px, rgba(38, 62, 92, 0.28) 27px 29px, transparent 30px);
+  background-position: center, center 42%, center, center;
+  background-size: cover, cover, 46px 46px, 92px 92px;
+  background-repeat: no-repeat;
+}
+:root[data-skin="moss"][data-scheme="light"] .si-input,
+:root[data-skin="moss"][data-si-scheme="light"] .si-input { background: #f8fbfe; }
+:root[data-skin="moss"][data-scheme="light"] .si-btn,
+:root[data-skin="moss"][data-si-scheme="light"] .si-btn { color: #a82c14; }
+:root[data-skin="moss"][data-scheme="light"] .si-btn:hover:not(:disabled),
+:root[data-skin="moss"][data-si-scheme="light"] .si-btn:hover:not(:disabled) { color: #ffffff; }
+:root[data-skin="moss"][data-scheme="light"] .si-corner,
+:root[data-skin="moss"][data-si-scheme="light"] .si-corner { background: rgba(255, 255, 255, 0.88); }
+
+
+:root[data-skin="moss"][data-scheme="light"] .si.is-login .si-mark,
+:root[data-skin="moss"][data-si-scheme="light"] .si.is-login .si-mark {
+  border-color: rgba(38, 62, 92, 0.24);
+  background:
+    linear-gradient(180deg, rgba(4, 7, 12, 0) 55%, rgba(4, 7, 12, 0.58)),
+    url("moss-550w.webp"),
+    radial-gradient(circle at 68% 46%, var(--si-accent) 0 4px, rgba(194, 51, 24, 0.22) 5px 8px, transparent 9px),
+    radial-gradient(circle at 68% 46%, transparent 0 26px, rgba(38, 62, 92, 0.28) 27px 29px, transparent 30px);
+  background-position: center, center 42%, center, center;
+  background-size: cover, cover, 46px 46px, 92px 92px;
+  background-repeat: no-repeat;
+}
+@media (prefers-color-scheme: light) {
+  :root[data-skin="moss"]:not([data-si-scheme="dark"]) .si.is-login .si-mark {
+    border-color: rgba(38, 62, 92, 0.24);
+    background:
+      linear-gradient(180deg, rgba(4, 7, 12, 0) 55%, rgba(4, 7, 12, 0.58)),
+      url("moss-550w.webp"),
+      radial-gradient(circle at 68% 46%, var(--si-accent) 0 4px, rgba(194, 51, 24, 0.22) 5px 8px, transparent 9px),
+      radial-gradient(circle at 68% 46%, transparent 0 26px, rgba(38, 62, 92, 0.28) 27px 29px, transparent 30px);
+    background-position: center, center 42%, center, center;
+    background-size: cover, cover, 46px 46px, 92px 92px;
+    background-repeat: no-repeat;
+  }
+}
+
+@media (max-width: 560px) {
+  :root[data-skin="moss"] .si-col { padding: calc(28px * var(--space)) calc(22px * var(--space)) calc(24px * var(--space)); }
+  :root[data-skin="moss"] .si-title { font-size: calc(25px * var(--text-scale)); }
+  :root[data-skin="moss"] .si::before { font-size: clamp(96px, 34vw, 150px); right: -6px; bottom: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-skin="moss"] .si-col { animation: none; }
+  :root[data-skin="moss"] .si-btn:active:not(:disabled) { transform: none; }
+}

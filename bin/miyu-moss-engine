@@ -1,0 +1,8 @@
+#!/bin/sh
+# MOSS engine: speech-to-text + MOSS voice. Torch lives in an external venv.
+set -e
+VENV="${MOSS_VENV:-${MOSS_STT_VENV:-$HOME/models/moss-stt-venv}}"
+HERE=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+if [ -x "$VENV/bin/python" ]; then PY="$VENV/bin/python"; else PY=python3; fi
+export PYTHONPATH="$HERE/vendor${PYTHONPATH:+:$PYTHONPATH}"
+exec "$PY" "$HERE/engine/moss_engine.py" "$@"
